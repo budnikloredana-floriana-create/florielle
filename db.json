@@ -1,0 +1,85 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Рожева ніжність",
+      "category": "Троянди",
+      "price": 900,
+      "description": "Ніжний букет рожевих троянд для особливих моментів.",
+      "image": "images/roses.jpg",
+      "inStock": true
+    },
+    {
+      "id": 2,
+      "name": "Весняний поцілунок",
+      "category": "Тюльпани",
+      "price": 650,
+      "description": "Витончений букет тюльпанів.",
+      "image": "images/tulips.jpg",
+      "inStock": true
+    },
+    {
+      "id": 3,
+      "name": "Пудрова мрія",
+      "category": "Півонії",
+      "price": 1200,
+      "description": "Розкішний букет ніжних півоній.",
+      "image": "images/peonies.jpg",
+      "inStock": true
+    },
+    {
+      "id": 4,
+      "name": "Florielle Love",
+      "category": "Композиції",
+      "price": 1650,
+      "description": "Романтична квіткова композиція.",
+      "image": "images/banner.jpg",
+      "inStock": true
+    },
+    {
+      "id": 5,
+      "name": "Трояндова симфонія",
+      "category": "Троянди",
+      "price": 1450,
+      "description": "Великий букет троянд.",
+      "image": "images/roses.jpg",
+      "inStock": true
+    },
+    {
+      "id": 6,
+      "name": "Весняна казка",
+      "category": "Тюльпани",
+      "price": 950,
+      "description": "Елегантний букет свіжих тюльпанів.",
+      "image": "images/tulips.jpg",
+      "inStock": false
+    },
+    {
+      "id": 7,
+      "name": "Романтичний світанок",
+      "category": "Півонії",
+      "price": 1800,
+      "description": "Об'ємний букет ніжних півоній.",
+      "image": "images/peonies.jpg",
+      "inStock": true
+    },
+    {
+      "id": 8,
+      "name": "Квіткова магія",
+      "category": "Композиції",
+      "price": 2100,
+      "description": "Авторська композиція з ніжних квітів.",
+      "image": "images/banner.jpg",
+      "inStock": true
+    },
+    {
+      "name": "Рожева ніжність",
+      "category": "Троянди",
+      "price": 1000,
+      "description": "Ніжний букет рожевих троянд",
+      "image": "images/roses.jpg",
+      "inStock": true,
+      "id": 9
+    }
+  ]
+}

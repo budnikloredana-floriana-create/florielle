@@ -1,0 +1,76 @@
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 6%;
+  background: #ffffff;
+  border-bottom: 1px solid #ead5dc;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-style: italic;
+  color: #914b65;
+  text-decoration: none;
+  text-align: center;
+}
+
+.logo span {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 4px;
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: #59434b;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #c46b8d;
+}
+
+.role {
+  background: #f5e0e7;
+  color: #914b65;
+  padding: 12px 18px;
+  border-radius: 25px;
+  font-size: 13px;
+}
+
+main {
+  min-height: 70vh;
+}
+
+footer {
+  background: #efdce3;
+  text-align: center;
+  padding: 35px 20px;
+  color: #79465a;
+}
+
+footer h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+footer p {
+  font-size: 14px;
+  margin: 10px 0;
+}

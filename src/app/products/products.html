@@ -1,0 +1,79 @@
+<section class="catalog">
+  <div class="catalog-heading">
+    <span>FLORIELLE FLOWER BOUTIQUE</span>
+    <h1>Каталог квітів</h1>
+    <p>Знайдіть свій ідеальний букет</p>
+  </div>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Пошук квітів..."
+      [ngModel]="search()"
+      (ngModelChange)="changeSearch($event)"
+    >
+
+    <select
+      [ngModel]="category()"
+      (ngModelChange)="changeCategory($event)"
+    >
+      @for (item of categories; track item) {
+        <option [value]="item">{{ item }}</option>
+      }
+    </select>
+  </div>
+
+  @if (loading()) {
+    <p class="message">Завантаження товарів...</p>
+  } @else if (error()) {
+    <p class="message">{{ error() }}</p>
+  } @else {
+    <p class="result-count">
+      Знайдено товарів: {{ filteredProducts().length }}
+    </p>
+
+    <div class="product-list">
+      @for (product of paginatedProducts(); track product.id) {
+        <article class="product-card">
+          <img [src]="product.image" [alt]="product.name">
+
+          <div class="product-info">
+            <span class="category">{{ product.category }}</span>
+
+            <h2>{{ product.name }}</h2>
+
+            <p class="description">{{ product.description }}</p>
+
+            <p class="price">{{ product.price }} грн</p>
+
+            @if (product.inStock) {
+              <span class="available">● В наявності</span>
+            } @else {
+              <span class="unavailable">● Немає в наявності</span>
+            }
+          </div>
+        </article>
+      } @empty {
+        <p class="message">Товарів не знайдено</p>
+      }
+    </div>
+
+    <div class="pagination">
+      <button
+        (click)="previousPage()"
+        [disabled]="currentPage() === 1"
+      >
+        Назад
+      </button>
+
+      <span>{{ currentPage() }} / {{ totalPages() }}</span>
+
+      <button
+        (click)="nextPage()"
+        [disabled]="currentPage() === totalPages()"
+      >
+        Далі
+      </button>
+    </div>
+  }
+</section>

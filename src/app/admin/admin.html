@@ -1,0 +1,178 @@
+<section class="admin">
+  <div class="admin-heading">
+    <span>FLORIELLE FLOWER BOUTIQUE</span>
+    <h1>Панель адміністратора</h1>
+    <p>Управління товарами квіткового магазину</p>
+  </div>
+
+  <div class="statistics">
+    <div class="stat">
+      <p>Всього товарів</p>
+      <h2>{{ totalProducts() }}</h2>
+    </div>
+
+    <div class="stat">
+      <p>В наявності</p>
+      <h2>{{ availableProducts() }}</h2>
+    </div>
+
+    <div class="stat">
+      <p>Немає в наявності</p>
+      <h2>{{ unavailableProducts() }}</h2>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <h2>Управління товарами</h2>
+    <button (click)="openAddForm()" [disabled]="saving()">
+      + Додати товар
+    </button>
+  </div>
+
+  @if (message()) {
+    <p class="success-message">{{ message() }}</p>
+  }
+
+  @if (error()) {
+    <p class="error-message">{{ error() }}</p>
+  }
+
+  @if (showForm()) {
+    <form class="product-form" (ngSubmit)="saveProduct()">
+      <h2>
+        {{ editingId() === null ? 'Додавання товару' : 'Редагування товару' }}
+      </h2>
+
+      <label>Назва товару</label>
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="form.name"
+        placeholder="Введіть назву букета"
+        required
+      >
+
+      <label>Категорія</label>
+      <select name="category" [(ngModel)]="form.category">
+        @for (category of categories; track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+
+      <label>Ціна, грн</label>
+      <input
+        type="number"
+        name="price"
+        [(ngModel)]="form.price"
+        min="1"
+        required
+      >
+
+      <label>Опис товару</label>
+      <textarea
+        name="description"
+        [(ngModel)]="form.description"
+        rows="4"
+        required
+      ></textarea>
+
+      <label>Посилання на фотографію</label>
+      <input
+        type="text"
+        name="image"
+        [(ngModel)]="form.image"
+        placeholder="images/roses.jpg"
+        required
+      >
+
+      @if (form.image) {
+        <img class="preview" [src]="form.image" alt="Фото товару">
+      }
+
+      <label class="checkbox-label">
+        <input
+          type="checkbox"
+          name="inStock"
+          [(ngModel)]="form.inStock"
+        >
+        Товар в наявності
+      </label>
+
+      <div class="form-buttons">
+        <button type="submit" [disabled]="saving()">
+          {{ saving() ? 'Збереження...' : 'Зберегти' }}
+        </button>
+
+        <button
+          type="button"
+          class="cancel"
+          (click)="closeForm()"
+          [disabled]="saving()"
+        >
+          Скасувати
+        </button>
+      </div>
+    </form>
+  }
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Фото</th>
+          <th>Назва</th>
+          <th>Категорія</th>
+          <th>Ціна</th>
+          <th>Наявність</th>
+          <th>Дії</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (product of products(); track product.id) {
+          <tr>
+            <td>
+              <img [src]="product.image" [alt]="product.name">
+            </td>
+
+            <td>{{ product.name }}</td>
+            <td>{{ product.category }}</td>
+            <td>{{ product.price }} грн</td>
+
+            <td>
+              @if (product.inStock) {
+                <span class="available">В наявності</span>
+              } @else {
+                <span class="unavailable">Відсутній</span>
+              }
+            </td>
+
+            <td>
+              <div class="actions">
+                <button
+                  class="edit"
+                  (click)="editProduct(product)"
+                  [disabled]="saving()"
+                >
+                  Редагувати
+                </button>
+
+                <button
+                  class="delete"
+                  (click)="deleteProduct(product)"
+                  [disabled]="saving()"
+                >
+                  Видалити
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6">Товарів немає</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

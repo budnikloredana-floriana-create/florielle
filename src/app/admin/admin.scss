@@ -1,0 +1,233 @@
+.admin {
+  padding: 50px 6%;
+  background: #fcf6f8;
+  min-height: 700px;
+  color: #795e68;
+}
+
+.admin-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.admin-heading span {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #a66b80;
+}
+
+.admin-heading h1 {
+  font-family: Georgia, serif;
+  font-size: 45px;
+  font-weight: normal;
+  color: #914b65;
+}
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.stat {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 20px #ead5dc;
+}
+
+.stat h2 {
+  font-size: 36px;
+  color: #914b65;
+  margin: 10px 0;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.toolbar h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  color: #914b65;
+}
+
+button {
+  background: #914b65;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #71384e;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.product-form {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 20px #ead5dc;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-form h2 {
+  font-family: Georgia, serif;
+  color: #914b65;
+  font-weight: normal;
+}
+
+.product-form input,
+.product-form select,
+.product-form textarea {
+  padding: 13px;
+  border: 1px solid #dfc3ce;
+  border-radius: 6px;
+  font-size: 15px;
+  color: #795e68;
+  background: white;
+  outline: none;
+}
+
+.product-form input:focus,
+.product-form select:focus,
+.product-form textarea:focus {
+  border-color: #914b65;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.checkbox-label input {
+  accent-color: #914b65;
+  width: 18px;
+  height: 18px;
+}
+
+.preview {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.cancel {
+  background: #e8d3db;
+  color: #79465a;
+}
+
+.table-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #ead5dc;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #f0dce4;
+  color: #79465a;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 18px;
+  border-bottom: 1px solid #f0e3e8;
+}
+
+td img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+tr:hover {
+  background: #fcf6f8;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.edit {
+  background: #e9d3dc;
+  color: #79465a;
+}
+
+.delete {
+  background: #b85c6c;
+}
+
+.available {
+  color: #568565;
+}
+
+.unavailable {
+  color: #b85c5c;
+}
+
+.success-message {
+  background: #e4f1e7;
+  color: #46805c;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.error-message {
+  background: #fbe4e4;
+  color: #b85c5c;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+  .statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .admin-heading h1 {
+    font-size: 32px;
+  }
+}

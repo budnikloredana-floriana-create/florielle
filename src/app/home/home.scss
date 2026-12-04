@@ -1,0 +1,137 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f6e6eb;
+  min-height: 520px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 70px 12%;
+}
+
+.subtitle {
+  color: #a66b80;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: 55px;
+  font-weight: normal;
+  color: #79465a;
+  margin: 25px 0;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #795e68;
+}
+
+.catalog-button {
+  display: inline-block;
+  background: #914b65;
+  color: white;
+  padding: 17px 30px;
+  text-decoration: none;
+  border-radius: 5px;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+.catalog-button:hover {
+  background: #71384e;
+}
+
+.hero-image {
+  background: #efdce3;
+  min-height: 520px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.collections {
+  text-align: center;
+  padding: 70px 8%;
+}
+
+.collections h2,
+.about h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: normal;
+  color: #914b65;
+}
+
+.collection-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.collection-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #79465a;
+  box-shadow: 0 5px 20px #ead5dc;
+  transition: 0.3s;
+}
+
+.collection-card:hover {
+  transform: translateY(-7px);
+}
+
+.collection-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.collection-card h3 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: normal;
+}
+
+.about {
+  background: #f6e6eb;
+  text-align: center;
+  padding: 50px 15%;
+}
+
+.about p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero-image {
+    min-height: 300px;
+  }
+
+  .collection-list {
+    grid-template-columns: 1fr;
+  }
+}
