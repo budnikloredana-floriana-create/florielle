@@ -7,7 +7,7 @@ import { Product } from '../models/product';
 })
 export class ProductsService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/products';
+  private apiUrl = 'https://florielle.onrender.com/products';
 
   getProducts() {
     return this.http.get<Product[]>(this.apiUrl);
